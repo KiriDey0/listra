@@ -42,9 +42,9 @@ export function BackupBanner() {
       className="oq-gutter mx-auto mt-6 w-full max-w-[1200px]"
       aria-label="Back up your sets"
     >
-      <div className="flex flex-wrap items-center gap-4 rounded-xl border border-lemon bg-[#fff6d9] px-5 py-4 [[data-theme=dark]_&]:bg-[var(--oq-surface)]">
+      <div className="flex flex-wrap items-center gap-4 rounded-xl border border-lemon bg-[color-mix(in_srgb,var(--orbit-warning)_14%,var(--orbit-surface))] px-5 py-4 [[data-theme=dark]_&]:bg-[var(--oq-surface)]">
         <span className="min-w-0 flex-1">
-          <span className="block text-sm font-bold text-[#8a6300] [[data-theme=dark]_&]:text-lemon">
+          <span className="block text-sm font-bold text-[var(--orbit-warning)] [[data-theme=dark]_&]:text-lemon">
             Your sets have no backup
           </span>
           <span className="mt-0.5 block text-xs text-[var(--oq-text-soft)]">

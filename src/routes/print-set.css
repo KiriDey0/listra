@@ -1,0 +1,39 @@
+.listra-print-controls { display: grid; gap: 1rem; margin-bottom: 1.5rem; }
+.listra-print-controls .orbit-segmented { max-width: 24rem; }
+.listra-print-sheet {
+  padding: clamp(14px, 4vw, 40px);
+  background: #fff;
+  color: #18191d;
+  border-radius: 1.25rem;
+}
+.listra-print-sheet h2 { font-size: 1.75rem; font-weight: 700; overflow-wrap: anywhere; }
+.listra-print-sheet p { margin-block: .5rem 1rem; white-space: pre-wrap; }
+.listra-print-sheet ol { margin-top: 1rem; }
+.listra-print-sheet li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 1rem;
+  border-top: 1px solid #a7a9b0;
+  padding-block: .6rem;
+  break-inside: avoid;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.listra-print-sheet img { display: block; max-height: 5rem; margin-top: .35rem; object-fit: contain; }
+.listra-print-sheet ol[data-layout='cards'] { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .5rem; }
+.listra-print-sheet [data-layout='cards'] li {
+  display: flex;
+  flex-direction: column;
+  gap: .45rem;
+  border: 1px dashed #5e6171;
+  padding: .6rem;
+}
+.listra-print-sheet [data-layout='cards'] strong { border-bottom: 1px solid #a7a9b0; padding-bottom: .4rem; }
+
+@media print {
+  @page { margin: 12mm; }
+  body, body .orbit-root { background: #fff !important; }
+  .listra-print-controls { display: none; }
+  .listra-print-page, .listra-print-sheet { width: 100%; max-width: none; margin: 0; padding: 0; border-radius: 0; }
+  .listra-print-sheet { font-size: 10.5pt; }
+}

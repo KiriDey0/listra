@@ -1,3 +1,4 @@
+import { Container, ListThumbnail } from '@kiridey/orbit-ui'
 import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
 import type { ReactNode } from 'react'
@@ -17,7 +18,6 @@ export interface ModeMeta {
   label: string
   blurb: string
   icon: ReactNode
-  accent: string
 }
 
 export const MODES: ModeMeta[] = [
@@ -26,49 +26,42 @@ export const MODES: ModeMeta[] = [
     label: 'Flashcards',
     blurb: 'Flip through at your own pace',
     icon: <IconCards />,
-    accent: '#2e5d4b',
   },
   {
     mode: 'learn',
     label: 'Learn',
     blurb: 'Adaptive rounds until it sticks',
     icon: <IconBrain />,
-    accent: '#67557f',
   },
   {
     mode: 'write',
     label: 'Write',
     blurb: 'Type every answer from memory',
     icon: <IconPencil />,
-    accent: '#326276',
   },
   {
     mode: 'spell',
     label: 'Spell',
     blurb: 'Listen and type what you hear',
     icon: <IconSpell />,
-    accent: '#37764f',
   },
   {
     mode: 'test',
     label: 'Test',
     blurb: 'A graded practice exam',
     icon: <IconTest />,
-    accent: '#796019',
   },
   {
     mode: 'match',
     label: 'Match',
     blurb: 'Pair them up against the clock',
     icon: <IconMatch />,
-    accent: '#a44f3c',
   },
   {
     mode: 'gravity',
     label: 'Gravity',
     blurb: 'Answer before it hits the ground',
     icon: <IconGravity />,
-    accent: '#843e6b',
   },
 ]
 
@@ -82,21 +75,18 @@ export function ModeTiles({ setId }: { setId: string }) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: i * 0.035, duration: 0.22 }}
         >
-          <Link
-            to={`/set/${setId}/${meta.mode}`}
-            className="group flex h-full flex-col gap-1 rounded-xl border border-[var(--oq-line)] bg-[var(--oq-surface)] p-4 transition-all hover:-translate-y-0.5 hover:oq-shadow-lg"
-          >
-            <span
-              className="grid h-9 w-9 place-items-center rounded-lg text-white transition-transform group-hover:scale-110"
-              style={{ background: meta.accent }}
+          <Container padded={false} className="h-full">
+            <Link
+              to={`/set/${setId}/${meta.mode}`}
+              className="flex h-full flex-col gap-1 rounded-[inherit] p-3 sm:p-4 hover:bg-[var(--orbit-raised)]"
             >
-              {meta.icon}
-            </span>
-            <span className="mt-2 font-bold">{meta.label}</span>
-            <span className="text-[12px] leading-snug text-[var(--oq-text-faint)]">
-              {meta.blurb}
-            </span>
-          </Link>
+              <ListThumbnail tone="accent">{meta.icon}</ListThumbnail>
+              <span className="mt-2 font-bold">{meta.label}</span>
+              <span className="text-[12px] leading-snug text-[var(--oq-text-faint)]">
+                {meta.blurb}
+              </span>
+            </Link>
+          </Container>
         </motion.div>
       ))}
     </div>

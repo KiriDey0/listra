@@ -35,7 +35,7 @@ describe('Settings', () => {
     const user = userEvent.setup()
     renderPage()
 
-    await user.click(screen.getByRole('tab', { name: 'Dark' }))
+    await user.click(screen.getByRole('radio', { name: 'Dark' }))
     await waitFor(() => {
       expect(document.documentElement.dataset.theme).toBe('dark')
     })

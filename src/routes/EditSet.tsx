@@ -1,41 +1,19 @@
+import { Container, PageHeader, SelectField, SortableList } from '@kiridey/orbit-ui'
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { AnimatePresence, motion, Reorder } from 'motion/react'
 import { Page } from '../components/layout/AppShell'
 import { Button, IconButton } from '../components/ui/Button'
 import { IconClose, IconPlus, IconShuffle, IconTrash } from '../components/ui/Icon'
-import { Textarea, UnderlineInput } from '../components/ui/Input'
+import { Textarea, LabeledInput } from '../components/ui/Input'
 import { ImportModal } from '../components/ImportModal'
+import { CardImageDialog } from '../components/CardImageDialog'
+import { CardPicture } from '../components/study/CardPicture'
+import { Modal } from '../components/ui/Modal'
 import { blankSet, blankTerm, getSet, saveSet } from '../store/sets'
 import { LANGUAGES } from '../lib/tts'
 import type { StudySet, Term } from '../lib/types'
 
-function LanguageSelect({
-  value,
-  onChange,
-  label,
-}: {
-  value: string
-  onChange: (value: string) => void
-  label: string
-}) {
-  return (
-    <label className="flex items-center gap-2 text-xs font-semibold text-[var(--oq-text-faint)]">
-      {label}
-      <select
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        className="rounded-md border border-[var(--oq-line)] bg-[var(--oq-surface)] px-2 py-1 text-base font-semibold text-[var(--oq-text)] pointer-fine:text-xs"
-      >
-        {LANGUAGES.map((lang) => (
-          <option key={lang.code} value={lang.code}>
-            {lang.label}
-          </option>
-        ))}
-      </select>
-    </label>
-  )
-}
+const languageOptions = LANGUAGES.map(({ code, label }) => ({ value: code, label }))
 
 export default function EditSet() {
   const { id } = useParams()
@@ -45,6 +23,8 @@ export default function EditSet() {
   const [set, setSet] = useState<StudySet | null>(() => (id ? null : blankSet()))
   const [importOpen, setImportOpen] = useState(fromQuizlet)
   const [error, setError] = useState('')
+  const [imageId, setImageId] = useState<string>()
+  const [reorderOpen, setReorderOpen] = useState(false)
 
   useEffect(() => {
     if (!id) return
@@ -58,10 +38,13 @@ export default function EditSet() {
 
   if (!set) return <Page />
 
-  const patch = (changes: Partial<StudySet>) => setSet({ ...set, ...changes })
+  const imageTerm = set.terms.find((term) => term.id === imageId)
+  const patch = (changes: Partial<StudySet>) => setSet((previous) => previous && ({ ...previous, ...changes }))
 
   const patchTerm = (termId: string, changes: Partial<Term>) =>
-    patch({ terms: set.terms.map((t) => (t.id === termId ? { ...t, ...changes } : t)) })
+    setSet((previous) => previous && ({
+      ...previous, terms: previous.terms.map((t) => t.id === termId ? { ...t, ...changes } : t),
+    }))
 
   const removeTerm = (termId: string) =>
     patch({ terms: set.terms.filter((t) => t.id !== termId) })
@@ -83,20 +66,18 @@ export default function EditSet() {
 
   return (
     <Page width="max-w-[1100px]">
-      <header className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-2xl font-extrabold">
-          {fromQuizlet ? 'Новый набор' : id ? 'Edit set' : 'Create a new study set'}
-        </h1>
-        <div className="flex items-center gap-3">
-          <Button variant="secondary" size="sm" onClick={() => setImportOpen(true)}>
-            {fromQuizlet ? 'Импорт' : 'Import'}
-          </Button>
-          <Button onClick={submit}>{fromQuizlet ? 'Сохранить' : id ? 'Done' : 'Create'}</Button>
-        </div>
-      </header>
+      <PageHeader
+        title={fromQuizlet ? 'Новый набор' : id ? 'Edit set' : 'Create a new study set'}
+        actions={
+          <>
+            <Button variant="secondary" onClick={() => setImportOpen(true)}>{fromQuizlet ? 'Импорт' : 'Import'}</Button>
+            <Button onClick={submit}>{fromQuizlet ? 'Сохранить' : id ? 'Done' : 'Create'}</Button>
+          </>
+        }
+      />
 
       <div className="mt-8 space-y-5">
-        <UnderlineInput
+        <LabeledInput
           value={set.title}
           onChange={(e) => patch({ title: e.target.value })}
           placeholder={fromQuizlet ? 'Предмет, тема или глава' : 'Subject, chapter, unit'}
@@ -110,66 +91,48 @@ export default function EditSet() {
           placeholder="Add a description..."
           aria-label="Set description"
         />
-        <div className="flex flex-wrap gap-6">
-          <LanguageSelect
+        <div className="grid gap-3 sm:grid-cols-2">
+          <SelectField
             label="Term language"
             value={set.termLang}
-            onChange={(termLang) => patch({ termLang })}
+            options={languageOptions}
+            onChange={(event) => patch({ termLang: event.target.value })}
           />
-          <LanguageSelect
+          <SelectField
             label="Definition language"
             value={set.defLang}
-            onChange={(defLang) => patch({ defLang })}
+            options={languageOptions}
+            onChange={(event) => patch({ defLang: event.target.value })}
           />
-          <button
-            type="button"
-            onClick={() => patch({ terms: [...set.terms].reverse() })}
-            className="flex items-center gap-1.5 text-xs font-semibold text-indigo-oq"
-          >
-            <IconShuffle width={14} height={14} /> Reverse order
-          </button>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Button variant="ghost" size="sm" onClick={() => setReorderOpen(true)} disabled={set.terms.length < 2}>Reorder cards</Button>
+          <Button variant="ghost" size="sm" onClick={() => patch({ terms: [...set.terms].reverse() })} icon={<IconShuffle />}>Reverse order</Button>
         </div>
       </div>
 
-      <Reorder.Group
-        axis="y"
-        values={set.terms}
-        onReorder={(terms) => patch({ terms })}
-        className="mt-8 space-y-3"
-      >
-        <AnimatePresence initial={false}>
-          {set.terms.map((term, index) => (
-            <Reorder.Item
-              key={term.id}
-              value={term}
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, height: 0, marginTop: 0 }}
-              transition={{ duration: 0.18 }}
-              className="rounded-xl border border-[var(--oq-line)] bg-[var(--oq-surface)]"
-            >
-              <div className="flex items-center justify-between border-b border-[var(--oq-line)] px-5 py-2.5">
-                <span className="cursor-grab text-sm font-bold text-[var(--oq-text-faint)] active:cursor-grabbing">
-                  {index + 1}
-                </span>
-                <IconButton
-                  label={`Remove term ${index + 1}`}
-                  size="sm"
-                  onClick={() => removeTerm(term.id)}
-                  disabled={set.terms.length <= 1}
-                >
-                  <IconTrash width={16} height={16} />
-                </IconButton>
+      <ol className="mt-6 space-y-3">
+        {set.terms.map((term, index) => (
+          <li key={term.id}>
+            <Container padded={false}>
+              <div className="flex flex-wrap items-center justify-between gap-1 border-b border-[var(--orbit-line)] px-4 py-1.5">
+                <span className="text-sm font-semibold oq-text-soft">{index + 1}</span>
+                <div className="flex items-center gap-1">
+                  <Button size="sm" variant="ghost" onClick={() => setImageId(term.id)}>{term.image ? 'Edit image' : 'Add image'}</Button>
+                  <IconButton label={`Remove term ${index + 1}`} size="sm" onClick={() => removeTerm(term.id)} disabled={set.terms.length <= 1}>
+                    <IconTrash width={16} height={16} />
+                  </IconButton>
+                </div>
               </div>
               <div className="grid gap-6 px-5 py-4 sm:grid-cols-2">
-                <UnderlineInput
+                <LabeledInput
                   value={term.term}
                   onChange={(e) => patchTerm(term.id, { term: e.target.value })}
                   caption="Term"
                   placeholder="Enter term"
                   aria-label={`Term ${index + 1}`}
                 />
-                <UnderlineInput
+                <LabeledInput
                   value={term.definition}
                   onChange={(e) => patchTerm(term.id, { definition: e.target.value })}
                   caption="Definition"
@@ -180,24 +143,18 @@ export default function EditSet() {
                   }}
                 />
               </div>
-            </Reorder.Item>
-          ))}
-        </AnimatePresence>
-      </Reorder.Group>
+              <CardPicture source={term.image} className="mx-5 mb-4 max-h-28 max-w-[calc(100%-2.5rem)] rounded-lg object-contain" />
+            </Container>
+          </li>
+        ))}
+      </ol>
 
-      <motion.button
-        type="button"
-        onClick={addTerm}
-        whileTap={{ scale: 0.99 }}
-        className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border-2 border-dashed border-[var(--oq-line)] py-6 text-sm font-bold text-[var(--oq-text-soft)] transition-colors hover:border-indigo-oq hover:text-indigo-oq"
-      >
-        <IconPlus width={18} height={18} /> Add a card
-      </motion.button>
+      <Button variant="secondary" block className="mt-4" onClick={addTerm} icon={<IconPlus />}>Add a card</Button>
 
       {error && (
         <div
           role="alert"
-          className="mt-6 flex items-center justify-between gap-3 rounded-lg bg-coral-soft px-4 py-3 text-sm font-semibold text-[#a63a28]"
+          className="mt-6 flex items-center justify-between gap-3 rounded-lg bg-coral-soft px-4 py-3 text-sm font-semibold text-[var(--orbit-danger)]"
         >
           {error}
           <IconButton label="Dismiss" size="sm" onClick={() => setError('')}>
@@ -211,6 +168,25 @@ export default function EditSet() {
           {fromQuizlet ? 'Сохранить набор' : id ? 'Save changes' : 'Create set'}
         </Button>
       </div>
+
+      {imageTerm && (
+        <CardImageDialog
+          source={imageTerm.image}
+          onChange={(image) => patchTerm(imageTerm.id, { image })}
+          onClose={() => setImageId(undefined)}
+        />
+      )}
+      <Modal open={reorderOpen} onClose={() => setReorderOpen(false)} title="Reorder cards"
+        footer={<Button onClick={() => setReorderOpen(false)}>Done</Button>}>
+        <SortableList
+          label="Cards"
+          items={set.terms.map((term, index) => ({ id: term.id, label: term.term || `Card ${index + 1}` }))}
+          onReorder={(items) => {
+            const terms = new Map(set.terms.map((term) => [term.id, term]))
+            patch({ terms: items.flatMap(({ id: termId }) => terms.get(termId) ?? []) })
+          }}
+        />
+      </Modal>
 
       <ImportModal
         fromQuizlet={fromQuizlet}

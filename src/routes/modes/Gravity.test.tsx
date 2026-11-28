@@ -55,7 +55,7 @@ describe('Gravity', () => {
   it('opens on a start screen with a difficulty picker', async () => {
     render()
     expect(await screen.findByRole('button', { name: /start game/i })).toBeInTheDocument()
-    expect(screen.getByRole('tab', { name: 'Normal' })).toBeInTheDocument()
+    expect(screen.getByRole('radio', { name: 'Normal' })).toBeInTheDocument()
   })
 
   it('drops a term and scores a correct answer', async () => {

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Button } from './ui/Button'
+import { Textarea } from './ui/Input'
 import { Modal } from './ui/Modal'
 import { MAX_LINK_LENGTH, buildShareLink } from '../lib/shareLink'
 import type { StudySet } from '../lib/types'
@@ -57,21 +58,22 @@ export function ShareModal({
       }
     >
       <p className="text-sm text-[var(--oq-text-soft)]">
-        The whole set is packed into the link itself, so whoever opens it gets a copy straight
-        away. There is no upload and no server involved — the part after the <code>#</code> is
-        never sent anywhere, not even to whoever hosts Листра.
+        Whoever opens this link can add a copy of the text cards to their library.
       </p>
 
+      {set.terms.some((term) => term.image) && (
+        <p className="text-sm">Use Export as JSON to send the set with its images.</p>
+      )}
       {tooLong ? (
         <p
           role="alert"
-          className="mt-4 rounded-lg bg-[--color-coral-soft] px-4 py-3 text-sm font-semibold text-[#a63a28]"
+          className="mt-4 rounded-lg bg-coral-soft px-4 py-3 text-sm font-semibold text-[var(--orbit-danger)]"
         >
           This set is too big for a link. Export it to a file instead — the menu on the set page
           has JSON and CSV.
         </p>
       ) : (
-        <textarea
+        <Textarea
           readOnly
           value={link ?? 'Building the link…'}
           aria-label="Share link"

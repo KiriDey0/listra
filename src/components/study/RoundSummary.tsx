@@ -30,14 +30,14 @@ export function RoundSummary({
             <span>Mastered</span>
             <span className="text-mint">{tally.mastered}</span>
           </div>
-          <ProgressBar value={tally.mastered} max={tally.total} color="var(--color-mint)" />
+          <ProgressBar value={tally.mastered} max={tally.total} color="var(--orbit-success)" />
         </div>
         <div>
           <div className="mb-1.5 flex justify-between text-sm font-bold">
             <span>Still learning</span>
             <span className="text-lemon">{tally.learning}</span>
           </div>
-          <ProgressBar value={tally.learning} max={tally.total} color="var(--color-lemon)" />
+          <ProgressBar value={tally.learning} max={tally.total} color="var(--orbit-warning)" />
         </div>
         <div>
           <div className="mb-1.5 flex justify-between text-sm font-bold">

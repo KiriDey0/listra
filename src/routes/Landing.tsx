@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Container, ListThumbnail } from '@kiridey/orbit-ui'
 import { Brand } from '../components/layout/Brand'
 import { ButtonLink, IconButton } from '../components/ui/Button'
 import { IconArrowRight, IconBrain, IconCards, IconArrowLeft, IconMatch, IconTest } from '../components/ui/Icon'
@@ -32,25 +32,25 @@ export default function Landing() {
       <header className="listra-frame listra-header">
         <Brand />
         <nav aria-label="Навигация">
-          <Link to="/create?import=quizlet" className="listra-header-import">Импорт</Link>
+          <ButtonLink to="/create?import=quizlet" size="sm" variant="ghost" className="listra-header-import">Импорт</ButtonLink>
           <ButtonLink to="/home" size="sm" variant="secondary">Библиотека</ButtonLink>
         </nav>
       </header>
 
       <section className="listra-frame listra-hero">
         <div className="listra-hero-copy">
-          <h1>Карточки для<br className="listra-hero-break" /> <em>того, что хочется запомнить.</em></h1>
-          <p>Собери свой набор, потренируйся в семи режимах и возвращайся к сложным карточкам. Прогресс сохраняется в браузере.</p>
+          <h1>Карточки для <em>запоминания</em></h1>
+          <p>Создавай свои наборы, тренируйся в семи режимах и возвращайся к сложным карточкам. Прогресс сохраняется в браузере.</p>
           <div className="listra-actions">
             <ButtonLink to="/home" size="lg" iconRight={<IconArrowRight />}>Открыть библиотеку</ButtonLink>
-            <Link to="/create?import=quizlet" className="listra-text-link">Перенести из Quizlet</Link>
+            <ButtonLink to="/create?import=quizlet" variant="secondary">Перенести из Quizlet</ButtonLink>
           </div>
         </div>
 
-        <div className="listra-demo">
+        <Container className="listra-demo" padded={false}>
           <div className="listra-demo-image">
             <div className="listra-demo-stack">
-              <button className="listra-sample" type="button" onClick={() => setFlipped(!flipped)} aria-label={flipped ? 'Показать термин' : 'Показать перевод'}>
+              <button className="orbit-container listra-sample" data-material="elevated" type="button" onClick={() => setFlipped(!flipped)} aria-label={flipped ? 'Показать термин' : 'Показать перевод'}>
                 <span>{flipped ? 'ПЕРЕВОД' : 'ТЕРМИН'}</span>
                 <strong aria-live="polite" lang={flipped ? 'ru' : 'en'}>{flipped ? sample.definition : sample.term}</strong>
                 <small>Нажми, чтобы перевернуть</small>
@@ -65,7 +65,7 @@ export default function Landing() {
               <IconButton label="Следующая карточка" onClick={() => move(1)}><IconArrowRight /></IconButton>
             </div>
           </div>
-        </div>
+        </Container>
       </section>
 
       <section className="listra-frame listra-activities" aria-labelledby="activities-title">
@@ -73,9 +73,11 @@ export default function Landing() {
         <ul>
           {activities.map(({ title, details, icon: Icon }) => (
             <li key={title}>
-              <span className="listra-activity-icon"><Icon aria-hidden="true" /></span>
-              <h3>{title}</h3>
-              <p>{details}</p>
+              <Container className="listra-activity">
+                <ListThumbnail tone="accent"><Icon aria-hidden="true" /></ListThumbnail>
+                <h3>{title}</h3>
+                <p>{details}</p>
+              </Container>
             </li>
           ))}
         </ul>

@@ -1,78 +1,72 @@
+@layer theme, base, orbit, components, utilities;
 @import 'tailwindcss';
+@import '@kiridey/orbit-ui/styles.css' layer(orbit);
 
-/* ------------------------------------------------------------------ *
- * Design tokens
- * ------------------------------------------------------------------ */
+@theme inline {
+  --font-sans: var(--orbit-font, system-ui);
+  --color-indigo-oq: var(--orbit-accent);
+  --color-indigo-hover: var(--orbit-hover);
+  --color-indigo-dark: var(--orbit-pressed);
+  --color-indigo-soft: var(--orbit-tonal);
+  --color-mint: var(--orbit-success);
+  --color-mint-soft: color-mix(in srgb, var(--orbit-success) 13%, var(--orbit-surface));
+  --color-lemon: var(--orbit-warning);
+  --color-coral: var(--orbit-danger);
+  --color-coral-soft: var(--orbit-danger-soft);
+  --color-plum: var(--orbit-on-tonal);
+}
+
 @theme {
-  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-
-  --color-indigo-oq: #285342;
-  --color-indigo-hover: #1e4436;
-  --color-indigo-dark: #19392e;
-  --color-indigo-soft: #e4ecdf;
-
-  --color-navy: #132520;
-  --color-navy-2: #20362d;
-  --color-navy-3: #325648;
-
-  --color-ink: #203b32;
-  --color-ink-soft: #4b6056;
-  --color-ink-faint: #596a60;
-
-  --color-line: #d8ddd2;
-  --color-line-dark: #435b50;
-
-  --color-canvas: #f7f6ee;
-  --color-surface: #ffffff;
-
-  --color-lemon: #ffcd1f;
-  --color-mint: #21bf73;
-  --color-mint-soft: #d9f2e6;
-  --color-coral: #ff725b;
-  --color-coral-soft: #ffe4df;
-  --color-plum: #b2d9c2;
-
-  --radius-card: 0.5rem;
-
-  --ease-study: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --radius-card: 1.25rem;
+  --ease-study: cubic-bezier(.2, .8, .2, 1);
 }
 
-/* ------------------------------------------------------------------ *
- * Semantic surface variables (theme-swappable)
- * ------------------------------------------------------------------ */
-:root {
-  --oq-bg: var(--color-canvas);
-  --oq-surface: #ffffff;
-  --oq-surface-2: #eef0e7;
-  --oq-raised: #ffffff;
-  --oq-text: var(--color-ink);
-  --oq-text-soft: var(--color-ink-soft);
-  --oq-text-faint: var(--color-ink-faint);
-  --oq-line: var(--color-line);
-  --oq-shadow: 0 2px 6px rgba(0, 0, 0, 0.06), 0 0 1px rgba(0, 0, 0, 0.1);
-  --oq-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
-  --oq-primary-label: #ffffff;
+:where(.orbit-root, .orbit-dialog, .orbit-menu, .orbit-popover, .orbit-tooltip) {
+  --oq-bg: var(--orbit-canvas);
+  --oq-surface: var(--orbit-surface);
+  --oq-surface-2: var(--orbit-raised);
+  --oq-raised: var(--orbit-raised);
+  --oq-text: var(--orbit-text);
+  --oq-text-soft: var(--orbit-muted);
+  --oq-text-faint: var(--orbit-muted);
+  --oq-line: var(--orbit-line);
+  --oq-shadow: 0 2px 12px #0002;
+  --oq-shadow-lg: 0 14px 32px #0004;
+  --oq-primary-label: var(--orbit-on-accent);
+}
+
+:root[data-theme='light'] :is(.orbit-root, .orbit-dialog, .orbit-menu, .orbit-popover, .orbit-tooltip) {
   color-scheme: light;
+  --orbit-canvas: #f4f5f8;
+  --orbit-surface: #fff;
+  --orbit-field: #fafbff;
+  --orbit-raised: #e9ecf4;
+  --orbit-elevated: #fff;
+  --orbit-text: #171b27;
+  --orbit-muted: #545c71;
+  --orbit-disabled: #69738a;
+  --orbit-edge: #818a9e;
+  --orbit-rim: #232d4d29;
+  --orbit-line: #232d4d23;
+  --orbit-accent: #3b4d95;
+  --orbit-hover: #31427f;
+  --orbit-pressed: #26356e;
+  --orbit-on-accent: #fff;
+  --orbit-tonal: #e1e7fc;
+  --orbit-on-tonal: #243974;
+  --orbit-row-selected: #e1e7fc;
+  --orbit-danger: #a13646;
+  --orbit-danger-soft: #a136461a;
+  --orbit-on-danger: #fff;
+  --orbit-success: #23684d;
+  --orbit-warning: #785517;
+  --orbit-glass: #f5f7fce6;
+  --orbit-mobile-glass: #f5f7fcf5;
+  --orbit-action-glass: #f5f7fce6;
+  --orbit-glass-text: #171b27;
 }
 
-:root[data-theme='dark'] {
-  --color-indigo-oq: #a3d3b7;
-  --color-indigo-hover: #c2e5ce;
-  --color-indigo-dark: #6d9e82;
-  --color-indigo-soft: #284738;
-  --oq-primary-label: #152e23;
-  --oq-bg: var(--color-navy);
-  --oq-surface: #20362d;
-  --oq-surface-2: #192e26;
-  --oq-raised: #2a4236;
-  --oq-text: #f7f6ee;
-  --oq-text-soft: #cad8cb;
-  --oq-text-faint: #a3b5a6;
-  --oq-line: var(--color-line-dark);
-  --oq-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
-  --oq-shadow-lg: 0 8px 28px rgba(0, 0, 0, 0.5);
-  color-scheme: dark;
-}
+:root[data-theme='light'] body { background: #f4f5f8; }
 
 @layer base {
   * {
@@ -92,9 +86,8 @@
   }
 
   body {
-    background-color: var(--oq-bg);
-    color: var(--oq-text);
-    font-family: var(--font-sans);
+    background-color: #000;
+    font-family: 'Golos Text Variable', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     overscroll-behavior-y: none;
     /* No grey flash on tap in iOS Safari. */
@@ -102,7 +95,7 @@
   }
 
   ::selection {
-    background: var(--color-indigo-oq);
+    background: var(--orbit-accent);
     color: var(--oq-primary-label);
   }
 
@@ -122,7 +115,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-indigo-oq);
+    outline: 2px solid var(--orbit-accent);
     outline-offset: 2px;
   }
 }
@@ -137,6 +130,11 @@
    * these sit in the same cascade layer as Tailwind's p-* utilities and would
    * otherwise replace their value rather than add to it.
    */
+  .oq-gutter {
+    padding-left: max(clamp(1rem, 4vw, 2rem), env(safe-area-inset-left, 0px));
+    padding-right: max(clamp(1rem, 4vw, 2rem), env(safe-area-inset-right, 0px));
+  }
+
   .pt-safe {
     padding-top: env(safe-area-inset-top, 0px);
   }
@@ -148,34 +146,7 @@
     padding-right: env(safe-area-inset-right, 0px);
   }
 
-  /*
-   * Pins the light palette regardless of the viewer's theme. The landing page
-   * is a single deliberate design rather than two half-considered ones; the app
-   * behind it still follows the system or the user's choice.
-   */
-  .oq-light-only {
-    --oq-bg: var(--color-canvas);
-    --oq-surface: #ffffff;
-    --oq-surface-2: #eef0e7;
-    --oq-raised: #ffffff;
-    --oq-text: var(--color-ink);
-    --oq-text-soft: var(--color-ink-soft);
-    --oq-text-faint: var(--color-ink-faint);
-    --oq-line: var(--color-line);
-    --oq-shadow: 0 2px 6px rgba(0, 0, 0, 0.06), 0 0 1px rgba(0, 0, 0, 0.1);
-    --oq-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
-    color-scheme: light;
-    background-color: var(--oq-bg);
-    color: var(--oq-text);
-  }
 
-  /* A 1rem frame that grows to clear the insets. Used by the modal overlay. */
-  .oq-inset-pad {
-    padding-top: max(1rem, env(safe-area-inset-top, 0px));
-    padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
-    padding-left: max(1rem, env(safe-area-inset-left, 0px));
-    padding-right: max(1rem, env(safe-area-inset-right, 0px));
-  }
 
   /*
    * Clip a slide-in transition without turning the element into a scroll
@@ -263,9 +234,9 @@
   to { transform: translateY(0); opacity: 1; }
 }
 @keyframes oq-pulse-ring {
-  0% { box-shadow: 0 0 0 0 rgba(40, 83, 66, 0.4); }
-  70% { box-shadow: 0 0 0 12px rgba(40, 83, 66, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(40, 83, 66, 0); }
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--orbit-accent) 40%, transparent); }
+  70% { box-shadow: 0 0 0 12px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
 }
 
 .animate-shake { animation: oq-shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
@@ -288,7 +259,7 @@
   flex-shrink: 0;
   align-items: center;
   gap: 9px;
-  font: 700 24px/1 Georgia, 'Times New Roman', serif;
+  font: 720 1.25rem/1 var(--orbit-font);
   letter-spacing: -.06em;
 }
 
@@ -299,7 +270,7 @@
   width: 32px;
   height: 32px;
   border-radius: 9px;
-  background: #285342;
+  background: var(--orbit-accent);
 }
 
 .listra-brand-mark span {
@@ -307,11 +278,61 @@
   width: 13px;
   height: 16px;
   border-radius: 3px;
-  background: #fcf1d7;
+  background: var(--orbit-on-accent);
   transform: translate(-2px, -1px) rotate(-16deg);
 }
 
 .listra-brand-mark span + span {
-  background: #b7d4ae;
+  background: color-mix(in srgb, var(--orbit-on-accent), var(--orbit-accent) 28%);
   transform: translate(3px, 1px) rotate(14deg);
+}
+
+.listra-top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--orbit-line);
+  background: var(--orbit-canvas);
+  padding-top: env(safe-area-inset-top);
+}
+.listra-top-nav-inner { width: min(100%, 88rem); margin: auto; padding: .55rem clamp(12px, 3vw, 28px); }
+@media (max-width: 599px) {
+  .listra-top-nav ~ main { padding-bottom: calc(5.75rem + env(safe-area-inset-bottom)); }
+}
+
+.orbit-root { min-height: 100%; }
+.orbit-root > .flex { min-height: 100dvh; }
+
+.listra-setting-toggle {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  width: 100%;
+  gap: 1rem;
+  padding-block: .4rem;
+}
+
+.listra-setting-toggle > span:last-child { flex: 1; min-width: 0; }
+.listra-setting-toggle small { display: block; margin-top: .15rem; color: var(--orbit-muted); }
+
+.orbit-dialog:has(.listra-dialog-body[data-wide='true']) { width: min(42rem, calc(100% - 1.5rem)); }
+.orbit-dialog:has(.listra-dialog-body) {
+  z-index: 51;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  max-height: calc(100dvh - 1.5rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+}
+.orbit-dialog__overlay { z-index: 50; }
+.listra-dialog-body { min-height: 0; overflow-y: auto; padding: .7rem .2rem; }
+.listra-dialog-footer { flex: none; border-top: 1px solid var(--orbit-line); padding-top: .7rem; }
+.listra-dialog-footer .orbit-form-actions { margin: 0; }
+.listra-progress .orbit-progress { gap: 0; }
+.listra-progress .orbit-progress > span { display: none; }
+.listra-progress progress { display: block; accent-color: var(--listra-progress-color); }
+.listra-progress[data-flat='true'] progress { height: .25rem; }
+
+@media (pointer: coarse) {
+  :is(.orbit-root, .orbit-dialog) .orbit-button { min-height: 48px; }
+  :is(.orbit-root, .orbit-dialog) .orbit-button[data-icon-only='true'] { width: 48px; }
 }

@@ -49,9 +49,9 @@ export function ChoiceGrid({ choices, side, state, disabled, onPick }: ChoiceGri
               className={clsx(
                 'grid h-6 w-6 shrink-0 place-items-center rounded-md text-xs font-bold',
                 isCorrect
-                  ? 'bg-mint text-white'
+                  ? 'bg-mint text-[var(--orbit-canvas)]'
                   : isWrongPick
-                    ? 'bg-coral text-white'
+                    ? 'bg-coral text-[var(--orbit-on-danger)]'
                     : 'bg-[var(--oq-bg)] text-[var(--oq-text-faint)]',
               )}
             >

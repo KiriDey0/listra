@@ -212,6 +212,7 @@ export default function Gravity() {
               </p>
               <div className="mt-6 flex justify-center">
                 <Segmented
+                  label="Difficulty"
                   value={difficulty}
                   onChange={setDifficulty}
                   options={[
@@ -293,7 +294,7 @@ export default function Gravity() {
                     <div
                       className={clsx(
                         'mx-auto w-fit max-w-[85%] rounded-xl px-5 py-3 text-center oq-shadow',
-                        'bg-indigo-oq text-white',
+                        'bg-indigo-oq text-[var(--orbit-on-accent)]',
                       )}
                       style={{
                         marginLeft: `${8 + falling.lane * 26}%`,
@@ -314,7 +315,7 @@ export default function Gravity() {
                   <motion.p
                     initial={{ opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="absolute inset-x-0 bottom-3 text-center text-sm font-bold text-[#a63a28]"
+                    className="absolute inset-x-0 bottom-3 text-center text-sm font-bold text-[var(--orbit-danger)]"
                   >
                     {lastMissed.term} — {lastMissed.definition}
                   </motion.p>

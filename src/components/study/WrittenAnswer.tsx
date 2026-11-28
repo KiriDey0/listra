@@ -21,19 +21,19 @@ const TONE: Record<Grade, { border: string; bg: string; label: string; text: str
     border: 'border-mint',
     bg: 'bg-mint-soft',
     label: 'Correct',
-    text: 'text-[#12794a]',
+    text: 'text-[var(--orbit-success)]',
   },
   typo: {
     border: 'border-lemon',
-    bg: 'bg-[#fff6d9]',
+    bg: 'bg-[color-mix(in_srgb,var(--orbit-warning)_14%,var(--orbit-surface))]',
     label: 'Almost — watch your spelling',
-    text: 'text-[#8a6300]',
+    text: 'text-[var(--orbit-warning)]',
   },
   incorrect: {
     border: 'border-coral',
     bg: 'bg-coral-soft',
     label: 'Correct answer',
-    text: 'text-[#a63a28]',
+    text: 'text-[var(--orbit-danger)]',
   },
 }
 

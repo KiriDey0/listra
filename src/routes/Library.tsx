@@ -1,3 +1,4 @@
+import { PageHeader, SearchField } from '@kiridey/orbit-ui'
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Page } from '../components/layout/AppShell'
@@ -6,7 +7,7 @@ import { Button, ButtonLink, IconButton } from '../components/ui/Button'
 import { Input } from '../components/ui/Input'
 import { Modal } from '../components/ui/Modal'
 import { Segmented } from '../components/ui/Toggle'
-import { IconFolder, IconPlus, IconSearch, IconTrash } from '../components/ui/Icon'
+import { IconFolder, IconPlus, IconTrash } from '../components/ui/Icon'
 import { useAsync } from '../hooks/useAsync'
 import { createFolder, deleteFolder, listFolders, listSets } from '../store/sets'
 import { pluralize } from '../lib/format'
@@ -48,15 +49,19 @@ export default function Library() {
 
   return (
     <Page width="max-w-[1200px]">
-      <header className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-3xl font-extrabold">Your library</h1>
-        <ButtonLink to="/create" icon={<IconPlus width={16} height={16} />} size="sm">
-          New set
-        </ButtonLink>
-      </header>
+      <PageHeader
+        title="Your library"
+        actions={
+          <>
+            {sets.length >= 2 && <ButtonLink to="/combine" variant="secondary">Combine sets</ButtonLink>}
+            <ButtonLink to="/create" icon={<IconPlus width={16} height={16} />}>New set</ButtonLink>
+          </>
+        }
+      />
 
       <div className="mt-6 flex flex-wrap items-center gap-4">
         <Segmented
+          label="Library view"
           value={tab}
           onChange={setTab}
           options={[
@@ -65,14 +70,12 @@ export default function Library() {
           ]}
         />
         {tab === 'sets' && (
-          <div className="relative min-w-0 flex-1 sm:max-w-sm">
-            <IconSearch className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--oq-text-faint)]" />
-            <Input
+          <div className="min-w-0 flex-1 basis-full sm:max-w-sm sm:basis-auto">
+            <SearchField
+              label="Filter sets"
               value={query}
-              onChange={(e) => setParams(e.target.value ? { q: e.target.value } : {})}
+              onValueChange={(next) => setParams(next ? { q: next } : {}, { replace: true })}
               placeholder="Filter by title, term or definition"
-              aria-label="Filter sets"
-              className="!py-2.5 pl-11"
             />
           </div>
         )}

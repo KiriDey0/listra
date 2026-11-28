@@ -1,3 +1,4 @@
+import { Slider } from '@kiridey/orbit-ui'
 import { useCallback, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
@@ -207,32 +208,28 @@ function ConfigScreen({
       </p>
 
       <div className="mt-7 space-y-6">
-        <label className="block">
-          <span className="text-sm font-semibold">Questions</span>
-          <div className="mt-2 flex items-center gap-4">
-            <input
-              type="range"
+        <div>
+          <div className="grid items-center gap-3 sm:grid-cols-[1fr_9rem]">
+            <Slider
+              label="Number of questions"
               min={1}
               max={Math.max(1, maxQuestions)}
               value={Math.min(config.questionCount, maxQuestions)}
-              onChange={(e) => onChange({ ...config, questionCount: Number(e.target.value) })}
-              className="flex-1 accent-indigo-oq"
-              aria-label="Number of questions"
+              onValueChange={(questionCount) => onChange({ ...config, questionCount })}
+              density="compact"
+              unit=""
             />
             <Input
               type="number"
               min={1}
               max={maxQuestions}
               value={Math.min(config.questionCount, maxQuestions)}
-              onChange={(e) => onChange({ ...config, questionCount: Number(e.target.value) })}
+              onChange={(event) => onChange({ ...config, questionCount: Number(event.target.value) })}
               aria-label="Question count"
-              className="!w-20 !py-2 text-center"
             />
           </div>
-          <span className="mt-1 block text-xs text-[var(--oq-text-faint)]">
-            {maxQuestions} available in this set
-          </span>
-        </label>
+          <span className="mt-1 block text-xs oq-text-soft">{maxQuestions} available in this set</span>
+        </div>
 
         <fieldset>
           <legend className="text-sm font-semibold">Question types</legend>
@@ -258,6 +255,7 @@ function ConfigScreen({
         <div>
           <p className="mb-2 text-sm font-semibold">Answer with</p>
           <Segmented
+            label="Answer with"
             value={config.promptSide === 'term' ? 'definition' : 'term'}
             onChange={(answerWith) =>
               onChange({ ...config, promptSide: answerWith === 'definition' ? 'term' : 'definition' })
@@ -428,7 +426,7 @@ function Results({
   onBack: () => void
 }) {
   const percent = marked.total === 0 ? 0 : Math.round((marked.correct / marked.total) * 100)
-  const tone = percent >= 80 ? 'var(--color-mint)' : percent >= 50 ? 'var(--color-lemon)' : 'var(--color-coral)'
+  const tone = percent >= 80 ? 'var(--orbit-success)' : percent >= 50 ? 'var(--orbit-warning)' : 'var(--orbit-danger)'
 
   return (
     <div>

@@ -19,7 +19,7 @@ try {
   await dialog.getByRole('alert').waitFor()
   assert(await dialog.getByRole('button', { name: 'Добавить в набор' }).isDisabled())
 
-  await dialog.getByLabel('Или выбери текстовый файл').setInputFiles({
+  await dialog.locator('input[type=file]').setInputFiles({
     name: 'quizlet.tsv',
     mimeType: 'text/tab-separated-values',
     buffer: Buffer.from('\uFEFFcello\tвиолончель\r\nsheet music\tноты'),

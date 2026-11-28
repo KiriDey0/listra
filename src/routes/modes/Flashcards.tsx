@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { ModeChrome, ModeLoading, NotEnoughTerms } from '../../components/study/ModeChrome'
+import { CardPicture } from '../../components/study/CardPicture'
 import { CardText, FlipCard } from '../../components/study/FlipCard'
 import { Button, IconButton } from '../../components/ui/Button'
 import { Modal } from '../../components/ui/Modal'
@@ -166,10 +167,10 @@ export default function Flashcards() {
       <div className="mx-auto flex w-full max-w-[860px] flex-1 flex-col px-4 pb-10 sm:px-6">
         {sortMode && !finished && (
           <div className="mb-4 flex items-center justify-between text-sm font-bold">
-            <span className="rounded-full bg-coral-soft px-3 py-1 text-[#a63a28]">
+            <span className="rounded-full bg-coral-soft px-3 py-1 text-[var(--orbit-danger)]">
               {tally.learning} still learning
             </span>
-            <span className="rounded-full bg-mint-soft px-3 py-1 text-[#12794a]">
+            <span className="rounded-full bg-mint-soft px-3 py-1 text-[var(--orbit-success)]">
               {tally.known} know
             </span>
           </div>
@@ -245,6 +246,7 @@ export default function Flashcards() {
                         {promptSide === 'term' ? 'Term' : 'Definition'}
                       </span>
                       <CardText>{frontText}</CardText>
+                      {promptSide === 'definition' && <CardPicture source={current?.image} className="mt-3 max-h-[42%] max-w-full rounded-lg object-contain" />}
                       <span className="absolute bottom-6 text-xs text-[var(--oq-text-faint)]">
                         Click or press Space to flip
                       </span>
@@ -256,6 +258,7 @@ export default function Flashcards() {
                         {promptSide === 'term' ? 'Definition' : 'Term'}
                       </span>
                       <CardText>{backText}</CardText>
+                      {promptSide === 'term' && <CardPicture source={current?.image} className="mt-3 max-h-[42%] max-w-full rounded-lg object-contain" />}
                     </>
                   }
                 />
@@ -271,7 +274,7 @@ export default function Flashcards() {
                 <Button
                   variant="secondary"
                   size="lg"
-                  className="!border-coral !text-coral !shadow-[0_4px_0_0_var(--color-coral)]"
+                  className="!border-coral !text-coral"
                   icon={<IconClose />}
                   onClick={() => void sortCurrent('learning')}
                 >
@@ -283,7 +286,7 @@ export default function Flashcards() {
                 <Button
                   variant="secondary"
                   size="lg"
-                  className="!border-mint !text-mint !shadow-[0_4px_0_0_var(--color-mint)]"
+                  className="!border-mint !text-mint !shadow-[0_4px_0_0_var(--orbit-success)]"
                   icon={<IconCheck />}
                   onClick={() => void sortCurrent('known')}
                 >
@@ -341,6 +344,7 @@ export default function Flashcards() {
           <div className="pb-4">
             <p className="mb-2 text-sm font-semibold">Front of card</p>
             <Segmented
+              label="Prompt side"
               value={settings.promptSide}
               onChange={(promptSide) => void update({ promptSide })}
               options={[

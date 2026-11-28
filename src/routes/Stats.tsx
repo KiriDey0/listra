@@ -153,7 +153,7 @@ export default function Stats() {
                       {lastPlayed > 0 && ` · ${formatRelative(lastPlayed)}`}
                     </span>
                   </div>
-                  <ProgressBar className="mt-2.5" value={row.percent} color="var(--color-mint)" />
+                  <ProgressBar className="mt-2.5" value={row.percent} color="var(--orbit-success)" />
                   {(match || test || gravity) && (
                     <div className="mt-3 flex flex-wrap gap-4 text-[11px] font-semibold text-[var(--oq-text-soft)]">
                       {test?.bestScore !== undefined && <span>Best test {test.bestScore}%</span>}

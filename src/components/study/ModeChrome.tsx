@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import type { ReactNode } from 'react'
-import { IconButton } from '../ui/Button'
+import { ButtonLink, IconButton } from '../ui/Button'
 import { IconClose, IconFullscreen, IconSettings } from '../ui/Icon'
 import { ProgressBar } from '../ui/Progress'
 
@@ -79,7 +79,6 @@ export function ModeLoading() {
 }
 
 export function NotEnoughTerms({ setId, need }: { setId: string; need: number }) {
-  const navigate = useNavigate()
   return (
     <div className="grid min-h-screen min-h-dvh place-items-center bg-[var(--oq-bg)] px-6 text-center">
       <div>
@@ -87,12 +86,7 @@ export function NotEnoughTerms({ setId, need }: { setId: string; need: number })
         <p className="mt-2 text-sm text-[var(--oq-text-soft)]">
           Add a few more cards to this set and come back.
         </p>
-        <button
-          onClick={() => navigate(`/set/${setId}/edit`)}
-          className="mt-6 rounded-lg bg-indigo-oq px-5 py-2.5 text-sm font-semibold text-white"
-        >
-          Edit set
-        </button>
+        <ButtonLink to={`/set/${setId}/edit`} className="mt-6">Edit set</ButtonLink>
       </div>
     </div>
   )

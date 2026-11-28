@@ -195,7 +195,7 @@ await step('test: answering everything correctly scores 100%', async () => {
   }
   await page.getByLabel(/question count/i).fill('4')
   await page.getByRole('button', { name: 'Start test' }).click()
-  await page.getByText('Question 1').waitFor({ timeout: 5000 })
+  await page.getByText('Question 1', { exact: true }).waitFor({ timeout: 5000 })
 
   const cards = await page.getByRole('group').all()
   for (const [i, card] of cards.entries()) {
@@ -205,7 +205,8 @@ await step('test: answering everything correctly scores 100%', async () => {
     await card.getByLabel(`Answer for question ${i + 1}`).fill(answer)
   }
   await page.getByRole('button', { name: 'Submit test' }).click()
-  await page.getByText('100%').waitFor({ timeout: 8000 })
+  await page.getByRole('button', { name: 'Take a new test' }).waitFor({ timeout: 8000 })
+  await page.getByText('100%', { exact: true }).waitFor({ timeout: 8000 })
 })
 
 await step('match: clearing the board records a best time', async () => {

@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { ModeChrome, ModeLoading, NotEnoughTerms } from '../../components/study/ModeChrome'
 import { ChoiceGrid } from '../../components/study/ChoiceGrid'
+import { CardPicture } from '../../components/study/CardPicture'
 import { WrittenAnswer } from '../../components/study/WrittenAnswer'
 import { ModeComplete, RoundSummary } from '../../components/study/RoundSummary'
 import { Button, ButtonLink, IconButton } from '../../components/ui/Button'
@@ -232,6 +233,7 @@ export default function Learn() {
                     >
                       {promptText}
                     </p>
+                    {promptSide === 'definition' && <CardPicture source={question?.term.image} className="mx-auto mt-3 max-h-36 max-w-full rounded-lg object-contain" />}
                     <IconButton
                       label="Read the prompt aloud"
                       size="sm"
@@ -302,6 +304,7 @@ export default function Learn() {
           <div className="pb-4">
             <p className="mb-2 text-sm font-semibold">Answer with</p>
             <Segmented
+              label="Answer with"
               value={settings.promptSide === 'term' ? 'definition' : 'term'}
               onChange={(answerWith) =>
                 void update({ promptSide: answerWith === 'definition' ? 'term' : 'definition' })

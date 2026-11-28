@@ -1,3 +1,4 @@
+import { FileDropzone, FilterChips } from '@kiridey/orbit-ui'
 import { useMemo, useRef, useState } from 'react'
 import { Button } from './ui/Button'
 import { Modal } from './ui/Modal'
@@ -52,28 +53,17 @@ function Radios<T extends string>({
   onChange: (value: T) => void
 }) {
   return (
-    <fieldset>
-      <legend className="mb-2 text-[11px] font-bold uppercase tracking-wider text-[var(--oq-text-faint)]">
-        {legend}
-      </legend>
-      <div className="flex flex-wrap gap-2">
-        {choices.map((choice) => (
-          <button
-            key={choice.value}
-            type="button"
-            onClick={() => onChange(choice.value)}
-            aria-pressed={value === choice.value}
-            className={
-              'touch-target rounded-lg border px-3 py-1.5 text-[13px] font-semibold transition-colors active:bg-[var(--oq-surface-2)] ' +
-              (value === choice.value
-                ? 'border-indigo-oq bg-indigo-soft text-indigo-oq'
-                : 'border-[var(--oq-line)] text-[var(--oq-text-soft)] hover:text-[var(--oq-text)]')
-            }
-          >
-            {choice.label}
-          </button>
-        ))}
-      </div>
+    <fieldset className="min-w-0">
+      <legend className="mb-2 text-sm font-semibold">{legend}</legend>
+      <FilterChips
+        label={legend}
+        options={choices}
+        value={value}
+        onValueChange={(next) => {
+          const choice = choices.find((item) => item.value === next)
+          if (choice) onChange(choice.value)
+        }}
+      />
     </fieldset>
   )
 }
@@ -108,11 +98,6 @@ export function ImportModal({
   const readFile = async (file: File) => {
     const request = ++fileRequest.current
     setFileError('')
-    if (file.size > 2 * 1024 * 1024) {
-      setReading(false)
-      setFileError('Выбери текстовый файл размером до 2 МБ.')
-      return
-    }
     setReading(true)
     try {
       const content = await file.text()
@@ -154,19 +139,18 @@ export function ImportModal({
         <div className="mb-4 space-y-3 text-sm text-[var(--oq-text-soft)]">
           <p>Открой свой набор на сайте Quizlet. В меню набора выбери «Экспорт», затем скопируй текст и вставь его сюда.</p>
           <p>В экспорте удобнее выбрать табуляцию между полями и новую строку между карточками.</p>
-          <label className="inline-flex flex-col gap-1.5 font-semibold">
-            Или выбери текстовый файл
-            <input
-              type="file"
-              accept=".txt,.tsv,text/plain,text/tab-separated-values"
-              className="max-w-full text-sm"
-              onChange={(event) => {
-                const file = event.currentTarget.files?.[0]
-                event.currentTarget.value = ''
-                if (file) void readFile(file)
-              }}
-            />
-          </label>
+          <FileDropzone
+            label="Или перетащи текстовый файл"
+            chooseLabel="Выбрать текстовый файл"
+            description="TXT или TSV, до 2 МБ"
+            accept=".txt,.tsv,text/plain,text/tab-separated-values"
+            maxBytes={2 * 1024 * 1024}
+            disabled={reading}
+            onFiles={([file], [rejected]) => {
+              if (file) void readFile(file)
+              else if (rejected) setFileError('Выбери один файл TXT или TSV размером до 2 МБ.')
+            }}
+          />
           {reading && <p role="status">Читаю файл…</p>}
           {fileError && <p role="alert">{fileError}</p>}
         </div>

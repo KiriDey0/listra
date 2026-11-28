@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { ModeChrome, ModeLoading, NotEnoughTerms } from '../../components/study/ModeChrome'
+import { CardPicture } from '../../components/study/CardPicture'
 import { WrittenAnswer } from '../../components/study/WrittenAnswer'
 import { ModeComplete, RoundSummary } from '../../components/study/RoundSummary'
 import { Button, ButtonLink, IconButton } from '../../components/ui/Button'
@@ -195,6 +196,9 @@ export default function Write() {
                       <IconSound width={18} height={18} />
                     </IconButton>
                   </div>
+                  {(retype ? promptSide === 'term' : promptSide === 'definition') && (
+                    <CardPicture source={current.image} className="mx-auto mt-3 max-h-36 max-w-full rounded-lg object-contain" />
+                  )}
                 </div>
 
                 <div className="mt-6">
@@ -224,6 +228,7 @@ export default function Write() {
           <div className="pb-4">
             <p className="mb-2 text-sm font-semibold">Answer with</p>
             <Segmented
+              label="Answer with"
               value={settings.promptSide === 'term' ? 'definition' : 'term'}
               onChange={(answerWith) =>
                 void update({ promptSide: answerWith === 'definition' ? 'term' : 'definition' })

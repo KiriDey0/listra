@@ -1,4 +1,6 @@
 import clsx from 'clsx'
+import { Progress } from '@kiridey/orbit-ui'
+import type { CSSProperties } from 'react'
 import { motion } from 'motion/react'
 
 interface ProgressBarProps {
@@ -13,25 +15,16 @@ export function ProgressBar({
   value,
   max = 100,
   className,
-  color = 'var(--color-indigo-oq)',
+  color = 'var(--orbit-accent)',
   height = 'h-1.5',
 }: ProgressBarProps) {
-  const pct = max === 0 ? 0 : Math.min(100, Math.max(0, (value / max) * 100))
   return (
     <div
-      className={clsx('w-full overflow-hidden rounded-full bg-[var(--oq-line)]', height, className)}
-      role="progressbar"
-      aria-valuenow={Math.round(pct)}
-      aria-valuemin={0}
-      aria-valuemax={100}
+      className={clsx('listra-progress', className)}
+      style={{ '--listra-progress-color': color } as CSSProperties}
+      data-flat={height === 'h-1'}
     >
-      <motion.div
-        className="h-full rounded-full"
-        style={{ background: color }}
-        initial={false}
-        animate={{ width: `${pct}%` }}
-        transition={{ type: 'spring', stiffness: 220, damping: 30 }}
-      />
+      <Progress label="Study progress" value={max > 0 ? value : 0} max={max} showLabel={false} />
     </div>
   )
 }
@@ -41,7 +34,7 @@ export function ProgressRing({
   value,
   size = 128,
   stroke = 12,
-  color = 'var(--color-mint)',
+  color = 'var(--orbit-success)',
   children,
 }: {
   value: number

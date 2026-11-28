@@ -1,4 +1,4 @@
-import clsx from 'clsx'
+import { Segmented as OrbitSegmented, Switch } from '@kiridey/orbit-ui'
 
 interface ToggleProps {
   checked: boolean
@@ -9,34 +9,19 @@ interface ToggleProps {
 
 export function Toggle({ checked, onChange, label, hint }: ToggleProps) {
   return (
-    <label className="flex cursor-pointer items-center justify-between gap-6 py-3">
-      <span className="min-w-0">
-        <span className="block text-sm font-semibold">{label}</span>
-        {hint && <span className="block text-xs text-[var(--oq-text-faint)]">{hint}</span>}
-      </span>
-      <button
-        type="button"
-        role="switch"
-        aria-checked={checked}
-        aria-label={label}
-        onClick={() => onChange(!checked)}
-        className={clsx(
-          'relative h-7 w-12 shrink-0 rounded-full transition-colors duration-200',
-          checked ? 'bg-indigo-oq' : 'bg-[var(--oq-line)]',
-        )}
-      >
-        <span
-          className={clsx(
-            'absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-transform duration-200',
-            checked ? 'translate-x-6' : 'translate-x-1',
-          )}
-        />
-      </button>
-    </label>
+    <Switch
+      className="listra-setting-toggle"
+      checked={checked}
+      aria-checked={checked}
+      aria-label={label}
+      onChange={(event) => onChange(event.currentTarget.checked)}
+      label={<span>{label}{hint && <small>{hint}</small>}</span>}
+    />
   )
 }
 
 interface SegmentedProps<T extends string> {
+  label: string
   value: T
   options: Array<{ value: T; label: string }>
   onChange: (value: T) => void
@@ -44,35 +29,23 @@ interface SegmentedProps<T extends string> {
 }
 
 export function Segmented<T extends string>({
+  label,
   value,
   options,
   onChange,
   className,
 }: SegmentedProps<T>) {
   return (
-    <div
-      className={clsx(
-        'inline-flex rounded-lg border border-[var(--oq-line)] bg-[var(--oq-surface-2)] p-1',
-        className,
-      )}
-      role="tablist"
-    >
-      {options.map((option) => (
-        <button
-          key={option.value}
-          role="tab"
-          aria-selected={value === option.value}
-          onClick={() => onChange(option.value)}
-          className={clsx(
-            'rounded-md px-3 py-1.5 text-[13px] font-semibold transition-colors',
-            value === option.value
-              ? 'bg-indigo-oq text-white'
-              : 'text-[var(--oq-text-soft)] hover:text-[var(--oq-text)]',
-          )}
-        >
-          {option.label}
-        </button>
-      ))}
+    <div className={className}>
+      <OrbitSegmented
+        label={label}
+        value={value}
+        options={options}
+        onValueChange={(next) => {
+          const choice = options.find((option) => option.value === next)
+          if (choice) onChange(choice.value)
+        }}
+      />
     </div>
   )
 }

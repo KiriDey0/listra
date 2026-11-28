@@ -108,7 +108,7 @@ export default function Spell() {
     >
       <div className="mx-auto flex w-full max-w-[680px] flex-1 flex-col justify-center px-4 py-8 sm:px-6">
         {!ttsSupported() && (
-          <p className="mb-6 rounded-lg bg-[#fff6d9] px-4 py-3 text-sm font-semibold text-[#8a6300]">
+          <p className="mb-6 rounded-lg bg-[color-mix(in_srgb,var(--orbit-warning)_14%,var(--orbit-surface))] px-4 py-3 text-sm font-semibold text-[var(--orbit-warning)]">
             This browser has no speech synthesis, so the prompt is shown instead of spoken.
           </p>
         )}
@@ -159,7 +159,7 @@ export default function Spell() {
                     onClick={say}
                     aria-label="Play the audio again"
                     className={clsx(
-                      'grid h-20 w-20 place-items-center rounded-full bg-indigo-oq text-white transition-transform hover:scale-105',
+                      'grid h-20 w-20 place-items-center rounded-full bg-indigo-oq text-[var(--orbit-on-accent)] transition-transform hover:scale-105',
                       phase === 'listening' && 'animate-pulse-ring',
                     )}
                   >
@@ -234,7 +234,7 @@ export default function Spell() {
                     className="mt-4"
                     role="status"
                   >
-                    <p className="text-sm font-bold text-[#a63a28]">The correct spelling is</p>
+                    <p className="text-sm font-bold text-[var(--orbit-danger)]">The correct spelling is</p>
                     <p className="mt-1 text-lg font-semibold">{answer}</p>
                     <Button className="mt-4" onClick={advance}>
                       Continue{' '}
@@ -266,6 +266,7 @@ export default function Spell() {
           <div className="pb-4">
             <p className="mb-2 text-sm font-semibold">Spell the</p>
             <Segmented
+              label="Prompt side"
               value={settings.promptSide}
               onChange={(promptSide) => void update({ promptSide })}
               options={[
@@ -277,6 +278,7 @@ export default function Spell() {
           <div className="py-4">
             <p className="mb-2 text-sm font-semibold">Speech speed</p>
             <Segmented
+              label="Playback speed"
               value={String(rate)}
               onChange={(v) => setRate(Number(v))}
               options={[

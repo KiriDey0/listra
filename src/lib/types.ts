@@ -90,7 +90,7 @@ export interface Settings {
 
 export const DEFAULT_SETTINGS: Settings = {
   id: 'singleton',
-  theme: 'system',
+  theme: 'dark',
   promptSide: 'term',
   ttsEnabled: true,
   shuffleDefault: false,

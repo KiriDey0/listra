@@ -70,8 +70,8 @@ await check('edit set: remove a term', async () => {
 await check('star a term then filter to starred', async () => {
   await p.goto(setUrl, { waitUntil: 'networkidle' })
   await p.getByRole('button', { name: /^Star mitochondria$/ }).click()
-  await p.getByRole('tab', { name: /Starred \(1\)/ }).waitFor({ timeout: 5000 })
-  await p.getByRole('tab', { name: /Starred/ }).click()
+  await p.getByRole('radio', { name: /Starred \(1\)/ }).waitFor({ timeout: 5000 })
+  await p.getByRole('radio', { name: /Starred/ }).click()
   await p.waitForTimeout(300)
   const rows = await p.locator('li').filter({ hasText: 'mitochondria' }).count()
   if (rows === 0) throw new Error('starred filter hides the starred term')
@@ -120,7 +120,7 @@ await check('test mode with matching questions', async () => {
   const m = p.getByRole('switch', { name: 'Matching' })
   if ((await m.getAttribute('aria-checked')) !== 'true') await m.click()
   await p.getByRole('button', { name: 'Start test' }).click()
-  await p.getByText('Question 1').waitFor({ timeout: 6000 })
+  await p.getByText('Question 1', { exact: true }).waitFor({ timeout: 6000 })
   const selects = p.locator('select')
   const n = await selects.count()
   if (n === 0) throw new Error('matching produced no selects')
@@ -145,7 +145,7 @@ await check('duplicate a set', async () => {
 
 await check('folders: create, assign, and see the set in it', async () => {
   await p.goto(`${BASE}/library`, { waitUntil: 'networkidle' })
-  await p.getByRole('tab', { name: /Folders/ }).click()
+  await p.getByRole('radio', { name: /Folders/ }).click()
   await p.getByRole('button', { name: 'New folder' }).first().click()
   await p.getByLabel('Folder name').fill('Science')
   // Scoped to the dialog: the top nav also has a "Create" button.
@@ -155,7 +155,7 @@ await check('folders: create, assign, and see the set in it', async () => {
   await p.locator('select').first().selectOption({ label: 'Science' })
   await p.waitForTimeout(500)
   await p.goto(`${BASE}/library`, { waitUntil: 'networkidle' })
-  await p.getByRole('tab', { name: /Folders/ }).click()
+  await p.getByRole('radio', { name: /Folders/ }).click()
   await p.getByText('1 set').waitFor({ timeout: 5000 })
 })
 

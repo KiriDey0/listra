@@ -1,3 +1,4 @@
+import { PageHeader, SelectField } from '@kiridey/orbit-ui'
 import { useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { Page } from '../components/layout/AppShell'
@@ -5,6 +6,7 @@ import { ModeTiles } from '../components/ModeTiles'
 import { Button, ButtonLink, IconButton } from '../components/ui/Button'
 import { Menu } from '../components/ui/Menu'
 import { Modal } from '../components/ui/Modal'
+import { CardPicture } from '../components/study/CardPicture'
 import { ShareModal } from '../components/ShareModal'
 import { ProgressBar } from '../components/ui/Progress'
 import { Segmented } from '../components/ui/Toggle'
@@ -55,69 +57,71 @@ export default function SetDetail() {
 
   return (
     <Page width="max-w-[1100px]">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="min-w-0">
-          <h1 className="text-3xl font-extrabold leading-tight">{set.title}</h1>
-          {set.description && (
-            <p className="mt-2 max-w-2xl text-sm text-[var(--oq-text-soft)]">{set.description}</p>
-          )}
-          <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-[var(--oq-text-faint)]">
-            {pluralize(set.terms.length, 'term')}
-            {starredCount > 0 && ` · ${starredCount} starred`}
-          </p>
-        </div>
-        <div className="flex items-center gap-2">
-          <IconButton label="Edit set" onClick={() => navigate(`/set/${set.id}/edit`)}>
-            <IconEdit />
-          </IconButton>
-          <Menu
-            align="right"
-            trigger={({ toggle }) => (
-              <IconButton label="More options" onClick={toggle}>
-                <IconMore />
-              </IconButton>
-            )}
-            items={[
-              {
-                label: 'Share as a link',
-                icon: <IconShare width={16} height={16} />,
-                onSelect: () => setShareOpen(true),
-              },
-              {
-                label: 'Export as JSON',
-                icon: <IconShare width={16} height={16} />,
-                onSelect: () =>
-                  download(`${slugify(set.title)}.json`, JSON.stringify(toExport(set), null, 2)),
-              },
-              {
-                label: 'Export as CSV',
-                icon: <IconShare width={16} height={16} />,
-                onSelect: () => download(`${slugify(set.title)}.csv`, toCsv(set), 'text/csv'),
-              },
-              {
-                label: 'Duplicate set',
-                onSelect: async () => {
-                  const copy = await duplicateSet(set.id)
-                  if (copy) navigate(`/set/${copy.id}`)
+      <PageHeader
+        title={set.title}
+        description={set.description || pluralize(set.terms.length, 'term')}
+        actions={
+          <div className="flex items-center gap-2">
+            <IconButton label="Edit set" onClick={() => navigate(`/set/${set.id}/edit`)}>
+              <IconEdit />
+            </IconButton>
+            <Menu
+              align="right"
+              trigger={(
+                <IconButton label="More options">
+                  <IconMore />
+                </IconButton>
+              )}
+              items={[
+                {
+                  label: 'Share as a link',
+                  icon: <IconShare width={16} height={16} />,
+                  onSelect: () => setShareOpen(true),
                 },
-              },
-              {
-                label: 'Reset progress',
-                onSelect: async () => {
-                  await resetProgress(set.id)
-                  refreshProgress()
+                {
+                  label: 'Combine sets',
+                  onSelect: () => navigate(`/combine?set=${encodeURIComponent(set.id)}`),
                 },
-              },
-              {
-                label: 'Delete set',
-                icon: <IconTrash width={16} height={16} />,
-                danger: true,
-                onSelect: () => setConfirmDelete(true),
-              },
-            ]}
-          />
-        </div>
-      </div>
+                {
+                  label: 'Print set',
+                  onSelect: () => navigate(`/set/${set.id}/print`),
+                },
+                {
+                  label: 'Export as JSON',
+                  icon: <IconShare width={16} height={16} />,
+                  onSelect: () =>
+                    download(`${slugify(set.title)}.json`, JSON.stringify(toExport(set), null, 2)),
+                },
+                {
+                  label: 'Export as CSV',
+                  icon: <IconShare width={16} height={16} />,
+                  onSelect: () => download(`${slugify(set.title)}.csv`, toCsv(set), 'text/csv'),
+                },
+                {
+                  label: 'Duplicate set',
+                  onSelect: async () => {
+                    const copy = await duplicateSet(set.id)
+                    if (copy) navigate(`/set/${copy.id}`)
+                  },
+                },
+                {
+                  label: 'Reset progress',
+                  onSelect: async () => {
+                    await resetProgress(set.id)
+                    refreshProgress()
+                  },
+                },
+                {
+                  label: 'Delete set',
+                  icon: <IconTrash width={16} height={16} />,
+                  danger: true,
+                  onSelect: () => setConfirmDelete(true),
+                },
+              ]}
+            />
+          </div>
+        }
+      />
 
       {mastery.total > 0 && mastery.percent > 0 && (
         <div className="mt-6 rounded-xl border border-[var(--oq-line)] bg-[var(--oq-surface)] px-5 py-4">
@@ -125,7 +129,7 @@ export default function SetDetail() {
             <span>{mastery.mastered} mastered</span>
             <span className="text-[var(--oq-text-faint)]">{mastery.remaining} to go</span>
           </div>
-          <ProgressBar className="mt-2.5" value={mastery.percent} color="var(--color-mint)" />
+          <ProgressBar className="mt-2.5" value={mastery.percent} color="var(--orbit-success)" />
         </div>
       )}
 
@@ -139,6 +143,7 @@ export default function SetDetail() {
           <h2 className="text-xl font-bold">Terms in this set</h2>
           {starredCount > 0 && (
             <Segmented
+              label="Card filter"
               value={filter}
               onChange={setFilter}
               options={[
@@ -155,9 +160,10 @@ export default function SetDetail() {
               key={term.id}
               className="grid grid-cols-[1fr_auto] items-center gap-4 rounded-xl border border-[var(--oq-line)] bg-[var(--oq-surface)] px-5 py-4 sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)_auto]"
             >
-              <span className="font-semibold">{term.term}</span>
-              <span className="col-span-2 border-l-0 text-sm text-[var(--oq-text-soft)] sm:col-span-1 sm:border-l sm:border-[var(--oq-line)] sm:pl-5">
+              <span className="min-w-0 font-semibold break-words">{term.term}</span>
+              <span className="col-span-2 min-w-0 break-words border-l-0 text-sm text-[var(--oq-text-soft)] sm:col-span-1 sm:border-l sm:border-[var(--oq-line)] sm:pl-5">
                 {term.definition}
+                <CardPicture source={term.image} className="mt-2 max-h-28 max-w-full rounded-lg object-contain" />
               </span>
               <span className="flex items-center gap-1 justify-self-end">
                 <IconButton
@@ -185,24 +191,18 @@ export default function SetDetail() {
       </section>
 
       <section className="mt-10 flex flex-wrap items-center gap-3 border-t border-[var(--oq-line)] pt-6">
-        <label className="text-xs font-semibold text-[var(--oq-text-faint)]">
-          Folder
-          <select
-            value={set.folderId ?? ''}
-            onChange={async (e) => {
-              await moveSetToFolder(set.id, e.target.value || undefined)
-              refresh()
-            }}
-            className="ml-2 rounded-md border border-[var(--oq-line)] bg-[var(--oq-surface)] px-2 py-1 text-base font-semibold text-[var(--oq-text)] pointer-fine:text-xs"
-          >
-            <option value="">No folder</option>
-            {folders.map((folder) => (
-              <option key={folder.id} value={folder.id}>
-                {folder.name}
-              </option>
-            ))}
-          </select>
-        </label>
+        <SelectField
+          label="Folder"
+          value={set.folderId ?? ''}
+          options={[
+            { value: '', label: 'No folder' },
+            ...folders.map((folder) => ({ value: folder.id, label: folder.name })),
+          ]}
+          onChange={async (event) => {
+            await moveSetToFolder(set.id, event.target.value || undefined)
+            refresh()
+          }}
+        />
         <ButtonLink to={`/set/${set.id}/edit`} variant="ghost" size="sm">
           Edit this set
         </ButtonLink>
@@ -216,7 +216,7 @@ export default function SetDetail() {
         title="Delete this set?"
         footer={
           <>
-            <Button variant="ghost" onClick={() => setConfirmDelete(false)}>
+            <Button variant="ghost" onClick={() => setConfirmDelete(false)} data-orbit-autofocus>
               Cancel
             </Button>
             <Button

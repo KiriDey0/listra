@@ -82,6 +82,7 @@ export default function SettingsPage() {
         <div className="flex items-center justify-between gap-6 py-4">
           <span className="text-sm font-semibold">Theme</span>
           <Segmented
+            label="Theme"
             value={settings.theme}
             onChange={(theme) => void update({ theme })}
             options={[
@@ -103,6 +104,7 @@ export default function SettingsPage() {
               </span>
             </span>
             <Segmented
+              label="Prompt side"
               value={settings.promptSide}
               onChange={(promptSide) => void update({ promptSide })}
               options={[
@@ -189,7 +191,7 @@ export default function SettingsPage() {
 
           {isIosBrowser() && !isInstalled() && (
             <div className="py-4">
-              <p className="text-sm font-semibold text-[#8a6300]">
+              <p className="text-sm font-semibold text-[var(--orbit-warning)]">
                 On iPhone and iPad, add Листра to your Home Screen
               </p>
               <p className="mt-1 text-xs text-[var(--oq-text-soft)]">
@@ -307,8 +309,8 @@ export default function SettingsPage() {
           className={
             'mt-5 rounded-lg px-4 py-3 text-sm font-semibold ' +
             (message.tone === 'ok'
-              ? 'bg-mint-soft text-[#12794a]'
-              : 'bg-coral-soft text-[#a63a28]')
+              ? 'bg-mint-soft text-[var(--orbit-success)]'
+              : 'bg-coral-soft text-[var(--orbit-danger)]')
           }
         >
           {message.text}

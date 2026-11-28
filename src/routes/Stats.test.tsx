@@ -43,8 +43,8 @@ describe('Stats', () => {
     await master(['t1', 't2', 't3'])
     renderPage()
 
-    expect(await screen.findByText('50%')).toBeInTheDocument()
-    expect(screen.getByText('3/6 mastered')).toBeInTheDocument()
+    expect(await screen.findByText('3/6 mastered')).toBeInTheDocument()
+    expect(screen.getByRole('progressbar', { name: 'Study progress' })).toHaveValue(50)
   })
 
   it('computes accuracy from recorded answers', async () => {

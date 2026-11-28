@@ -106,7 +106,7 @@ await step('spell offers a replayable audio prompt', async () => {
 await step('test generates and grades an exam', async () => {
   await page.goto(`${setUrl}/test`, { waitUntil: 'networkidle' })
   await page.getByRole('button', { name: 'Start test' }).click()
-  await page.getByText('Question 1').waitFor({ timeout: 5000 })
+  await page.getByText('Question 1', { exact: true }).waitFor({ timeout: 5000 })
   await page.getByRole('button', { name: 'Submit test' }).click()
   await page.getByText('Your results').waitFor({ timeout: 5000 })
 })
@@ -144,11 +144,11 @@ await step('library finds a set by a word inside its terms', async () => {
 
 await step('the theme toggle reaches the document', async () => {
   await page.goto(`${BASE}/settings`, { waitUntil: 'networkidle' })
-  await page.getByRole('tab', { name: 'Dark' }).click()
+  await page.getByRole('radio', { name: 'Dark' }).click()
   await page.waitForFunction(() => document.documentElement.dataset.theme === 'dark', {
     timeout: 5000,
   })
-  await page.getByRole('tab', { name: 'Light' }).click()
+  await page.getByRole('radio', { name: 'Light' }).click()
 })
 
 await step('every nav destination is reachable on a phone', async () => {

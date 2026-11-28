@@ -78,7 +78,8 @@ describe('Test', () => {
     }
 
     await user.click(screen.getByRole('button', { name: /submit test/i }))
-    expect(await screen.findByText('100%')).toBeInTheDocument()
+    await screen.findByRole('button', { name: 'Take a new test' })
+    expect(screen.getByText('100%')).toBeInTheDocument()
     expect(await loadModeStats('set-1')).toBeTruthy()
     expect((await loadModeStats('set-1')).get('test')?.bestScore).toBe(100)
   })
@@ -95,7 +96,8 @@ describe('Test', () => {
     await user.type(screen.getByLabelText('Answer for question 2'), 'also wrong')
     await user.click(screen.getByRole('button', { name: /submit test/i }))
 
-    expect(await screen.findByText('0%')).toBeInTheDocument()
+    await screen.findByRole('button', { name: 'Take a new test' })
+    expect(screen.getByText('0%')).toBeInTheDocument()
     expect(screen.getAllByText(/^correct:$/i).length).toBeGreaterThan(0)
   })
 
@@ -109,7 +111,8 @@ describe('Test', () => {
     await screen.findByText('Question 1')
 
     await user.click(screen.getByRole('button', { name: /submit test/i }))
-    expect(await screen.findByText('0%')).toBeInTheDocument()
+    await screen.findByRole('button', { name: 'Take a new test' })
+    expect(screen.getByText('0%')).toBeInTheDocument()
     expect(screen.getAllByText('no answer').length).toBe(2)
   })
 
