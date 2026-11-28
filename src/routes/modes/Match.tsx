@@ -37,7 +37,7 @@ function buildTiles(terms: readonly Term[]): Tile[] {
 export default function Match() {
   const { id = '' } = useParams()
   const { set, loading } = useStudySet(id)
-  const { value: stats } = useAsync(() => loadModeStats(id), [id])
+  const { value: stats, setValue: setStats } = useAsync(() => loadModeStats(id), [id])
 
   const [phase, setPhase] = useState<Phase>('ready')
   const [tiles, setTiles] = useState<Tile[]>([])
@@ -47,6 +47,7 @@ export default function Match() {
   const [penalties, setPenalties] = useState(0)
   const [finalMs, setFinalMs] = useState(0)
   const [isBest, setIsBest] = useState(false)
+  const [saveError, setSaveError] = useState(false)
 
   const { elapsed, reset, penalize } = useStopwatch(phase === 'playing')
   const best = stats?.get('match')?.bestMs
@@ -63,6 +64,7 @@ export default function Match() {
     setSelected(null)
     setWrongPair([])
     setPenalties(0)
+    setSaveError(false)
     reset()
     setPhase('playing')
   }, [reset, set])
@@ -70,12 +72,17 @@ export default function Match() {
   const finish = useCallback(
     async (ms: number) => {
       setFinalMs(ms)
+      try {
+        const saved = await recordModeStats(id, 'match', { ms })
+        setIsBest(best === undefined || ms < best)
+        setStats((previous) => new Map(previous).set('match', saved))
+      } catch {
+        setIsBest(false)
+        setSaveError(true)
+      }
       setPhase('done')
-      const previousBest = best
-      setIsBest(previousBest === undefined || ms < previousBest)
-      await recordModeStats(id, 'match', { ms })
     },
-    [best, id],
+    [best, id, setStats],
   )
 
   const pick = useCallback(
@@ -175,6 +182,11 @@ export default function Match() {
               {penalties > 0 && (
                 <p className="mt-2 text-xs text-[var(--oq-text-faint)]">
                   includes {penalties} second{penalties === 1 ? '' : 's'} of penalties
+                </p>
+              )}
+              {saveError && (
+                <p role="alert" className="mt-3 text-sm text-[var(--oq-text-soft)]">
+                  This result couldn’t be saved on this device.
                 </p>
               )}
               {!isBest && best !== undefined && (

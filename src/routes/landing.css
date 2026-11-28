@@ -142,6 +142,7 @@
 }
 @media (max-width: 380px) {
   .listra-header, .listra-header nav { gap: 10px; }
+  .listra-header-import { display: none; }
   .listra-demo-image { min-height: 250px; }
   .listra-activities li { padding: 12px; }
 }
