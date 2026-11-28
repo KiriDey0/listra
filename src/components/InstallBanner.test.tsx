@@ -32,7 +32,7 @@ describe('InstallBanner', () => {
     const { rerender } = render(<InstallBanner hasSets />)
     fireBeforeInstallPrompt()
     rerender(<InstallBanner hasSets />)
-    expect(await screen.findByText(/install openquiz on this device/i)).toBeInTheDocument()
+    expect(await screen.findByText(/install Листра on this device/i)).toBeInTheDocument()
   })
 
   it('triggers the browser prompt and then stops asking', async () => {
@@ -51,7 +51,7 @@ describe('InstallBanner', () => {
   it('explains the Home Screen route on iOS, where there is no prompt API', async () => {
     vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (iPhone; CPU iPhone OS 17_0)')
     render(<InstallBanner hasSets />)
-    expect(await screen.findByText(/add openquiz to your home screen/i)).toBeInTheDocument()
+    expect(await screen.findByText(/add Листра to your home screen/i)).toBeInTheDocument()
     expect(screen.getByText(/seven days/i)).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Install' })).not.toBeInTheDocument()
   })
@@ -64,7 +64,7 @@ describe('InstallBanner', () => {
     await waitFor(async () => {
       expect((await getSettings()).installBannerDismissed).toBe(true)
     })
-    expect(screen.queryByText(/add openquiz to your home screen/i)).not.toBeInTheDocument()
+    expect(screen.queryByText(/add Листра to your home screen/i)).not.toBeInTheDocument()
   })
 
   it('does not reappear for a user who already dismissed it', async () => {

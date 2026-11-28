@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion, Reorder } from 'motion/react'
 import { Page } from '../components/layout/AppShell'
 import { Button, IconButton } from '../components/ui/Button'
@@ -40,8 +40,10 @@ function LanguageSelect({
 export default function EditSet() {
   const { id } = useParams()
   const navigate = useNavigate()
+  const [search] = useSearchParams()
+  const fromQuizlet = !id && search.get('import') === 'quizlet'
   const [set, setSet] = useState<StudySet | null>(() => (id ? null : blankSet()))
-  const [importOpen, setImportOpen] = useState(false)
+  const [importOpen, setImportOpen] = useState(fromQuizlet)
   const [error, setError] = useState('')
 
   useEffect(() => {
@@ -68,11 +70,11 @@ export default function EditSet() {
 
   const submit = async () => {
     if (!set.title.trim()) {
-      setError('Give your set a title.')
+      setError(fromQuizlet ? 'Введи название набора.' : 'Give your set a title.')
       return
     }
     if (filledCount < 2) {
-      setError('Add at least two terms with both a term and a definition.')
+      setError(fromQuizlet ? 'Добавь хотя бы две карточки с двумя заполненными сторонами.' : 'Add at least two terms with both a term and a definition.')
       return
     }
     const saved = await saveSet(set)
@@ -83,13 +85,13 @@ export default function EditSet() {
     <Page width="max-w-[1100px]">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-2xl font-extrabold">
-          {id ? 'Edit set' : 'Create a new study set'}
+          {fromQuizlet ? 'Новый набор' : id ? 'Edit set' : 'Create a new study set'}
         </h1>
         <div className="flex items-center gap-3">
           <Button variant="secondary" size="sm" onClick={() => setImportOpen(true)}>
-            Import
+            {fromQuizlet ? 'Импорт' : 'Import'}
           </Button>
-          <Button onClick={submit}>{id ? 'Done' : 'Create'}</Button>
+          <Button onClick={submit}>{fromQuizlet ? 'Сохранить' : id ? 'Done' : 'Create'}</Button>
         </div>
       </header>
 
@@ -97,9 +99,9 @@ export default function EditSet() {
         <UnderlineInput
           value={set.title}
           onChange={(e) => patch({ title: e.target.value })}
-          placeholder='Subject, chapter, unit'
-          caption="Title"
-          aria-label="Set title"
+          placeholder={fromQuizlet ? 'Предмет, тема или глава' : 'Subject, chapter, unit'}
+          caption={fromQuizlet ? 'Название' : 'Title'}
+          aria-label={fromQuizlet ? 'Название набора' : 'Set title'}
         />
         <Textarea
           rows={2}
@@ -206,11 +208,12 @@ export default function EditSet() {
 
       <div className="mt-8 flex justify-end">
         <Button size="lg" onClick={submit}>
-          {id ? 'Save changes' : 'Create set'}
+          {fromQuizlet ? 'Сохранить набор' : id ? 'Save changes' : 'Create set'}
         </Button>
       </div>
 
       <ImportModal
+        fromQuizlet={fromQuizlet}
         open={importOpen}
         onClose={() => setImportOpen(false)}
         onImport={(terms) =>

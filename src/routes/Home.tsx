@@ -28,6 +28,11 @@ export default function Home() {
               : `${pluralize(sets.length, 'set')} · ${pluralize(termCount, 'term')} on this device`}
           </p>
         </div>
+        {sets.length > 0 && (
+          <ButtonLink to="/create?import=quizlet" variant="secondary" size="sm" className="ml-auto">
+            Import from Quizlet
+          </ButtonLink>
+        )}
         <ButtonLink to="/create" icon={<IconPlus width={16} height={16} />} size="sm">
           New set
         </ButtonLink>
@@ -38,7 +43,12 @@ export default function Home() {
           <EmptyState
             title="Nothing to study yet"
             body="Create a set by hand, or paste a list you already have — tab-separated straight out of a spreadsheet works."
-            action={<ButtonLink to="/create">Create a set</ButtonLink>}
+            action={
+              <div className="flex flex-wrap justify-center gap-3">
+                <ButtonLink to="/create">Create a set</ButtonLink>
+                <ButtonLink to="/create?import=quizlet" variant="secondary">Import from Quizlet</ButtonLink>
+              </div>
+            }
           />
         </div>
       ) : (

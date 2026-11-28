@@ -43,11 +43,11 @@ let setUrl = ''
 
 await step('a first-time visitor lands on the pitch', async () => {
   await page.goto(BASE, { waitUntil: 'networkidle' })
-  await page.getByRole('link', { name: 'Try OpenQuiz' }).first().waitFor({ timeout: 10000 })
+  await page.getByRole('link', { name: 'Открыть библиотеку' }).first().waitFor({ timeout: 10000 })
 })
 
-await step('Try OpenQuiz opens the app', async () => {
-  await page.getByRole('link', { name: 'Try OpenQuiz' }).first().click()
+await step('Открыть библиотеку opens the app', async () => {
+  await page.getByRole('link', { name: 'Открыть библиотеку' }).first().click()
   await page.waitForURL('**/home', { timeout: 10000 })
   await page.getByRole('link', { name: /new set/i }).waitFor({ timeout: 5000 })
 })

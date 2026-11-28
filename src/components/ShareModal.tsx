@@ -59,7 +59,7 @@ export function ShareModal({
       <p className="text-sm text-[var(--oq-text-soft)]">
         The whole set is packed into the link itself, so whoever opens it gets a copy straight
         away. There is no upload and no server involved — the part after the <code>#</code> is
-        never sent anywhere, not even to whoever hosts OpenQuiz.
+        never sent anywhere, not even to whoever hosts Листра.
       </p>
 
       {tooLong ? (

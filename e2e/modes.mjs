@@ -55,7 +55,7 @@ const progressFor = (setId) =>
   }, setId)
 
 await page.goto(BASE, { waitUntil: 'networkidle' })
-await page.getByRole('link', { name: 'Try OpenQuiz' }).first().click()
+await page.getByRole('link', { name: 'Открыть библиотеку' }).first().click()
 await page.waitForURL('**/home', { timeout: 10000 })
 await page.getByRole('link', { name: /create a set/i }).click()
 await page.getByLabel('Set title').fill('Cell Biology')

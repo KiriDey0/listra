@@ -17,9 +17,9 @@ p.on('console', (m) => m.type() === 'error' && errs.push('console: ' + m.text().
 p.on('response', (r) => { if (r.status() >= 400 && !r.url().includes('favicon')) errs.push(`HTTP ${r.status()} ${r.url()}`) })
 
 await p.goto(`${BASE}/`, { waitUntil: 'networkidle' })
-await p.getByRole('link', { name: 'Try OpenQuiz' }).first().waitFor({ timeout: 8000 })
+await p.getByRole('link', { name: 'Открыть библиотеку' }).first().waitFor({ timeout: 8000 })
 console.log('landing at subpath: OK')
-await p.getByRole('link', { name: 'Try OpenQuiz' }).first().click()
+await p.getByRole('link', { name: 'Открыть библиотеку' }).first().click()
 await p.waitForURL('**/home', { timeout: 8000 })
 console.log('CTA keeps the subpath:', p.url())
 

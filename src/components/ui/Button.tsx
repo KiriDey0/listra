@@ -28,7 +28,7 @@ const SIZES: Record<ButtonSize, string> = {
  */
 const VARIANTS: Record<ButtonVariant, string> = {
   primary:
-    'bg-indigo-oq text-white shadow-[0_4px_0_0_var(--color-indigo-dark)] hover:bg-indigo-hover active:translate-y-[4px] active:shadow-none',
+    'bg-indigo-oq text-[var(--oq-primary-label)] shadow-[0_4px_0_0_var(--color-indigo-dark)] hover:bg-indigo-hover active:translate-y-[4px] active:shadow-none',
   secondary:
     'bg-[var(--oq-raised)] text-[var(--oq-text)] border border-[var(--oq-line)] shadow-[0_4px_0_0_var(--oq-line)] hover:bg-[var(--oq-surface-2)] active:translate-y-[4px] active:shadow-none',
   outline:

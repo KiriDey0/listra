@@ -22,20 +22,20 @@ export function InstallBanner({ hasSets }: { hasSets: boolean }) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.22 }}
       className="oq-gutter mx-auto mt-6 w-full max-w-[1200px]"
-      aria-label="Install OpenQuiz"
+      aria-label="Install Листра"
     >
       <div className="flex flex-wrap items-center gap-4 rounded-xl border border-[var(--oq-line)] bg-indigo-soft px-5 py-4 [[data-theme=dark]_&]:bg-[var(--oq-surface)]">
         <span className="min-w-0 flex-1">
           <span className="block text-sm font-bold">
             {method === 'ios-manual'
-              ? 'Add OpenQuiz to your Home Screen'
-              : 'Install OpenQuiz on this device'}
+              ? 'Add Листра to your Home Screen'
+              : 'Install Листра on this device'}
           </span>
           <span className="mt-0.5 block text-xs text-[var(--oq-text-soft)]">
             {method === 'ios-manual' ? (
               <>
                 Safari deletes a website's saved data after seven days without a
-                visit. Adding OpenQuiz to your Home Screen stops that, and it
+                visit. Adding Листра to your Home Screen stops that, and it
                 opens like an app. Tap <IconShare width={13} height={13} className="inline align--1" />{' '}
                 then <strong>Add to Home Screen</strong>.
               </>

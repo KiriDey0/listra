@@ -26,3 +26,4 @@ jobs:
       - run: npm run test:modes
       - run: npm run test:persistence
       - run: npm run test:share
+      - run: npm run test:quizlet-import

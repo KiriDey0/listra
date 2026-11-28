@@ -47,7 +47,7 @@ function watchTraffic(page, sink) {
 
 async function createSet(page) {
   await page.goto(BASE, { waitUntil: 'networkidle' })
-  await page.getByRole('link', { name: 'Try OpenQuiz' }).first().click()
+  await page.getByRole('link', { name: 'Открыть библиотеку' }).first().click()
   await page.waitForURL('**/home', { timeout: 10000 })
   await page.getByRole('link', { name: /create a set/i }).click()
   await page.getByLabel('Set title').fill('Device Storage Proof')
@@ -208,7 +208,7 @@ let setUrl = ''
   await step('a different browser profile sees none of it', async () => {
     await page.goto(BASE, { waitUntil: 'networkidle' })
     // No sets on this "device", so the landing page shows rather than /home.
-    await page.getByRole('link', { name: 'Try OpenQuiz' }).first().waitFor({ timeout: 10000 })
+    await page.getByRole('link', { name: 'Открыть библиотеку' }).first().waitFor({ timeout: 10000 })
     const { sets } = await readDb(page)
     if (sets.length > 0) throw new Error(`expected an empty library, found ${sets.length} set(s)`)
   })

@@ -34,6 +34,13 @@ describe('grade', () => {
     expect(grade('el niño', 'El Niño')).toBe('correct')
   })
 
+  it('keeps Cyrillic letters distinct while accepting decomposed Unicode', () => {
+    expect(grade('чая', 'чай', false)).toBe('incorrect')
+    expect(grade('неи', 'ней', false)).toBe('incorrect')
+    expect(grade('неи\u0306', 'ней', false)).toBe('correct')
+    expect(grade('мел', 'мёл', false)).toBe('incorrect')
+  })
+
   it('accepts any listed alternative', () => {
     expect(grade('kitty', 'cat/kitty')).toBe('correct')
     expect(grade('feline', 'cat (feline)')).toBe('correct')

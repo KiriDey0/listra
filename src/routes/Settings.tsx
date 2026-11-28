@@ -190,11 +190,11 @@ export default function SettingsPage() {
           {isIosBrowser() && !isInstalled() && (
             <div className="py-4">
               <p className="text-sm font-semibold text-[#8a6300]">
-                On iPhone and iPad, add OpenQuiz to your Home Screen
+                On iPhone and iPad, add Листра to your Home Screen
               </p>
               <p className="mt-1 text-xs text-[var(--oq-text-soft)]">
                 Safari deletes a website's saved data after seven days without
-                visiting it. Adding OpenQuiz to your Home Screen — Share, then
+                visiting it. Adding Листра to your Home Screen — Share, then
                 Add to Home Screen — exempts it from that, and it opens like an
                 app. Export a backup either way.
               </p>
@@ -236,7 +236,7 @@ export default function SettingsPage() {
                     ? `Saving to "${folder.name}" every time a set changes. This copy survives clearing your browser.`
                     : folder.state === 'needs-permission'
                       ? `Your browser needs permission again to keep writing to "${folder.name}".`
-                      : 'Pick a folder once and OpenQuiz writes a backup file there on every change. Put it in iCloud Drive or Google Drive and it reaches your other devices too.'}
+                      : 'Pick a folder once and Листра writes a backup file there on every change. Put it in iCloud Drive or Google Drive and it reaches your other devices too.'}
                 </span>
               </span>
               <span className="flex gap-2">
@@ -316,7 +316,7 @@ export default function SettingsPage() {
       )}
 
       <p className="mt-10 text-center text-xs text-[var(--oq-text-faint)]">
-        OpenQuiz is open source and stores nothing outside this browser.
+        Листра is open source and stores nothing outside this browser.
       </p>
 
       <Modal

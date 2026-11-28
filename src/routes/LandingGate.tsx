@@ -4,7 +4,7 @@ import { useAsync } from '../hooks/useAsync'
 import { listSets } from '../store/sets'
 
 /**
- * The pitch is for people who have not used OpenQuiz before. Once this device
+ * The pitch is for people who have not used Листра before. Once this device
  * has sets on it, "/" is a returning user opening their library, so send them
  * straight there rather than making them click past a landing page every time.
  */

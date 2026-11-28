@@ -54,6 +54,7 @@ try {
     persistence: 'e2e/persistence.mjs',
     modes: 'e2e/modes.mjs',
     share: 'e2e/share.mjs',
+    'quizlet-import': 'e2e/quizlet-import.mjs',
   }
   const script = suites[process.argv[2]] ?? 'e2e/journey.mjs'
   const journey = spawn('node', [script], {

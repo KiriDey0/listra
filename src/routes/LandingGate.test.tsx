@@ -21,8 +21,8 @@ const renderGate = () =>
 describe('LandingGate', () => {
   it('shows the pitch to someone with no sets on this device', async () => {
     renderGate()
-    // The hero and the closing section both carry the call to action.
-    const calls = await screen.findAllByRole('link', { name: 'Try OpenQuiz' })
+    // The call to action opens the workspace.
+    const calls = await screen.findAllByRole('link', { name: 'Открыть библиотеку' })
     expect(calls.length).toBeGreaterThan(0)
     for (const call of calls) expect(call).toHaveAttribute('href', '/home')
   })
@@ -33,6 +33,6 @@ describe('LandingGate', () => {
     await waitFor(() => {
       expect(screen.getByRole('heading', { name: 'Your sets' })).toBeInTheDocument()
     })
-    expect(screen.queryAllByRole('link', { name: 'Try OpenQuiz' })).toHaveLength(0)
+    expect(screen.queryAllByRole('link', { name: 'Открыть библиотеку' })).toHaveLength(0)
   })
 })

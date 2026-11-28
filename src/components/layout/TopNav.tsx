@@ -1,27 +1,11 @@
-import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { NavLink, useNavigate } from 'react-router-dom'
 import { useEffect, useRef, useState } from 'react'
 import clsx from 'clsx'
 import { Button, IconButton } from '../ui/Button'
 import { IconMoon, IconPlus, IconSearch, IconSettings, IconSun } from '../ui/Icon'
 import { useSettings } from '../../store/useSettings'
 
-function Logo() {
-  return (
-    <Link to="/home" className="flex shrink-0 items-center gap-2" aria-label="OpenQuiz home">
-      <span className="grid h-8 w-8 place-items-center rounded-lg bg-indigo-oq text-white">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
-          <path
-            d="M4 6.5A2.5 2.5 0 0 1 6.5 4H14l6 6v7.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5z"
-            fill="currentColor"
-            opacity=".35"
-          />
-          <path d="M8 9h6M8 13h8M8 17h5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-        </svg>
-      </span>
-      <span className="text-[19px] font-bold tracking-tight">OpenQuiz</span>
-    </Link>
-  )
-}
+import { Brand } from './Brand'
 
 const NAV_ITEMS = [
   { to: '/home', label: 'Home', end: true },
@@ -51,7 +35,7 @@ export function TopNav() {
   return (
     <header className="sticky top-0 z-30 border-b border-[var(--oq-line)] bg-[var(--oq-surface)] pt-safe px-safe">
       <div className="mx-auto flex h-16 max-w-[1400px] items-center gap-4 px-4 sm:px-6">
-        <Logo />
+        <Brand />
 
         <nav className="hidden items-center gap-1 md:flex">
           {NAV_ITEMS.map((item) => (
@@ -104,7 +88,7 @@ export function TopNav() {
           </IconButton>
           <Button
             size="sm"
-            className="ml-1"
+            className="ml-1" aria-label="Create"
             icon={<IconPlus width={16} height={16} />}
             onClick={() => navigate('/create')}
           >

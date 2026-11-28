@@ -165,12 +165,12 @@ for (const [profile, device] of PROFILES) {
 
   // Landing
   await page.goto(BASE, { waitUntil: 'networkidle' })
-  await page.getByRole('link', { name: 'Try OpenQuiz' }).first().waitFor({ timeout: 10000 })
+  await page.getByRole('link', { name: 'Открыть библиотеку' }).first().waitFor({ timeout: 10000 })
   await checkNoOverflow(page, profile, 'landing')
   await checkTapTargets(page, profile, 'landing')
 
   // Into the app and build a set
-  await page.getByRole('link', { name: 'Try OpenQuiz' }).first().click()
+  await page.getByRole('link', { name: 'Открыть библиотеку' }).first().click()
   await page.waitForURL('**/home', { timeout: 10000 })
   await checkNoOverflow(page, profile, 'home')
 
